@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran Desimal Berulang - Nilai Terkecil a+b+c+d</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .step-card { transition: all 0.3s ease; }
+        .step-card:hover { transform: translateY(-2px); }
+        .highlight { background: linear-gradient(120deg, #fef3c7 0%, #fef3c7 100%); }
+        .pulse-animation { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .fraction { display: inline-block; vertical-align: middle; text-align: center; margin: 0 2px; }
+        .fraction .numerator { display: block; border-bottom: 2px solid #000; padding-bottom: 2px; font-size: 0.9em; }
+        .fraction .denominator { display: block; padding-top: 2px; font-size: 0.9em; }
+        .repeating { text-decoration: overline; }
+        .math-step { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); }
+        .result-highlight { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); }
+        .gcd-animation { animation: gcdPulse 1.5s ease-in-out; }
+        @keyframes gcdPulse {
+            0%, 100% { background-color: #fef3c7; }
+            50% { background-color: #fbbf24; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header -->
+        <div class="text-center mb-6 sm:mb-8">
+            <div class="flex justify-center mb-4">
+                <img src="https://raw.githubusercontent.com/mathnology/Penelitian-Relevan/refs/heads/main/gif%20mathnology.gif" 
+                     alt="Mathnology Logo" 
+                     class="w-32 h-20 sm:w-40 sm:h-24 object-cover rounded-lg shadow-md"
+                     style="object-position: center;"
+                     onerror="this.style.display='none';">
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-bold text-gray-800 mb-2 sm:mb-4 px-2">🔢 Desimal Berulang & Nilai Terkecil</h1>
+            <p class="text-base sm:text-lg text-gray-600 px-4">Pelajari cara mencari nilai terkecil a+b+c+d dari pecahan desimal berulang</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap justify-center mb-8 bg-white rounded-xl shadow-lg p-2 gap-1">
+            <button onclick="showTab('teori')" id="tab-teori" class="tab-btn px-3 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-all duration-300 bg-blue-500 text-white text-sm sm:text-base">
+                📚 <span class="hidden sm:inline">Teori</span><span class="sm:hidden">Teori</span>
+            </button>
+            <button onclick="showTab('langkah')" id="tab-langkah" class="tab-btn px-3 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-all duration-300 text-gray-600 hover:bg-gray-100 text-sm sm:text-base">
+                🔢 <span class="hidden sm:inline">Langkah Penyelesaian</span><span class="sm:hidden">Langkah</span>
+            </button>
+            <button onclick="showTab('latihan')" id="tab-latihan" class="tab-btn px-3 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-all duration-300 text-gray-600 hover:bg-gray-100 text-sm sm:text-base">
+                💪 <span class="hidden sm:inline">Latihan Interaktif</span><span class="sm:hidden">Latihan</span>
+            </button>
+            <button onclick="showTab('kuis')" id="tab-kuis" class="tab-btn px-3 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-all duration-300 text-gray-600 hover:bg-gray-100 text-sm sm:text-base">
+                🏆 <span class="hidden sm:inline">Kuis</span><span class="sm:hidden">Kuis</span>
+            </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="content-teori" class="tab-content">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+                    <h2 class="text-2xl font-bold text-blue-600 mb-4">🎯 Konsep Dasar</h2>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-blue-50 rounded-lg">
+                            <h3 class="font-semibold text-blue-800 mb-2">Desimal Berulang Campuran</h3>
+                            <p class="text-gray-700 mb-2">Desimal dengan bagian tidak berulang + bagian berulang</p>
+                            <div class="bg-white p-3 rounded border-l-4 border-blue-400">
+                                <p class="font-mono">1,242424... = 1,<span class="repeating">24</span></p>
+                                <p class="font-mono">0,136363... = 0,1<span class="repeating">36</span></p>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-green-50 rounded-lg">
+                            <h3 class="font-semibold text-green-800 mb-2">Rumus Konversi</h3>
+                            <div class="space-y-2 text-sm">
+                                <p><strong>Berulang langsung:</strong> 0,<span class="repeating">ab</span> = <span class="fraction"><span class="numerator">ab</span><span class="denominator">99</span></span></p>
+                                <p><strong>Berulang campuran:</strong> 0,c<span class="repeating">ab</span> = <span class="fraction"><span class="numerator">c</span><span class="denominator">10</span></span> + <span class="fraction"><span class="numerator">1</span><span class="denominator">10</span></span> × <span class="fraction"><span class="numerator">ab</span><span class="denominator">99</span></span></p>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-yellow-50 rounded-lg">
+                            <h3 class="font-semibold text-yellow-800 mb-2">Penyederhanaan Pecahan</h3>
+                            <p class="text-gray-700 text-sm">Untuk mendapat nilai terkecil a+b+c+d, pecahan harus dalam bentuk paling sederhana dengan mencari FPB (Faktor Persekutuan Terbesar)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+                    <h2 class="text-xl sm:text-2xl font-bold text-green-600 mb-4">📋 Contoh Soal</h2>
+                    <div class="p-4 bg-gray-50 rounded-lg mb-4">
+                        <p class="font-medium text-gray-800 mb-3">Jika:</p>
+                        <div class="text-center text-lg font-mono bg-white p-4 rounded border-l-4 border-blue-500 space-y-2">
+                            <div><span class="fraction"><span class="numerator">a</span><span class="denominator">b</span></span> = 1,242424...</div>
+                            <div><span class="fraction"><span class="numerator">c</span><span class="denominator">d</span></span> = 0,136363...</div>
+                        </div>
+                        <p class="font-medium text-gray-800 mt-3">Nilai terkecil a + b + c + d adalah...</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-sm sm:text-base">
+                        <button class="p-2 sm:p-3 bg-green-100 rounded-lg text-green-800 font-medium">A. 99 ✓</button>
+                        <button class="p-2 sm:p-3 bg-red-100 rounded-lg text-red-800 font-medium">B. 123</button>
+                        <button class="p-2 sm:p-3 bg-red-100 rounded-lg text-red-800 font-medium">C. 221</button>
+                        <button class="p-2 sm:p-3 bg-red-100 rounded-lg text-red-800 font-medium">D. 219</button>
+                    </div>
+                    <div class="mt-4 p-3 bg-green-50 rounded-lg">
+                        <p class="text-sm text-green-800"><strong>Kunci:</strong> Sederhanakan pecahan untuk mendapat nilai terkecil!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-langkah" class="tab-content hidden">
+            <div class="space-y-6">
+                <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+                    <h2 class="text-xl sm:text-2xl font-bold text-blue-600 mb-4 sm:mb-6">🔢 Langkah-langkah Penyelesaian</h2>
+                    
+                    <div class="space-y-6">
+                        <!-- Langkah 1 -->
+                        <div class="step-card bg-gradient-to-r from-blue-50 to-blue-100 p-4 sm:p-6 rounded-xl border-l-4 border-blue-500">
+                            <h3 class="text-lg sm:text-xl font-bold text-blue-800 mb-3">Langkah 1: Konversi a/b = 1,242424...</h3>
+                            <div class="math-step p-4 rounded-lg mb-3 space-y-3">
+                                <p class="text-gray-700">Pisahkan bagian bulat dan desimal berulang:</p>
+                                <p class="font-mono text-lg">1,242424... = 1 + 0,<span class="repeating">24</span></p>
+                                
+                                <p class="text-gray-700">Konversi bagian desimal berulang:</p>
+                                <p class="font-mono text-lg">0,<span class="repeating">24</span> = <span class="fraction"><span class="numerator">24</span><span class="denominator">99</span></span></p>
+                                
+                                <p class="text-gray-700">Gabungkan:</p>
+                                <div class="space-y-2">
+                                    <p class="font-mono">1,242424... = 1 + <span class="fraction"><span class="numerator">24</span><span class="denominator">99</span></span></p>
+                                    <p class="font-mono">= <span class="fraction"><span class="numerator">99</span><span class="denominator">99</span></span> + <span class="fraction"><span class="numerator">24</span><span class="denominator">99</span></span></p>
+                                    <p class="font-mono">= <span class="fraction"><span class="numerator">123</span><span class="denominator">99</span></span></p>
+                                </div>
+                                
+                                <div class="result-highlight p-3 rounded border-2 border-yellow-400">
+                                    <p class="font-semibold">Sederhanakan dengan FPB(123, 99) = 3:</p>
+                                    <p class="font-mono text-lg"><span class="fraction"><span class="numerator">123</span><span class="denominator">99</span></span> = <span class="fraction"><span class="numerator font-bold text-blue-600">41</span><span class="denominator font-bold text-blue-600">33</span></span></p>
+                                </div>
+                                
+                                <p class="text-sm text-gray-600">Jadi a = 41, b = 33</p>
+                            </div>
+                        </div>
+
+                        <!-- Langkah 2 -->
+                        <div class="step-card bg-gradient-to-r from-purple-50 to-purple-100 p-4 sm:p-6 rounded-xl border-l-4 border-purple-500">
+                            <h3 class="text-lg sm:text-xl font-bold text-purple-800 mb-3">Langkah 2: Konversi c/d = 0,136363...</h3>
+                            <div class="math-step p-4 rounded-lg mb-3 space-y-3">
+                                <p class="text-gray-700">Pisahkan bagian tidak berulang dan berulang:</p>
+                                <p class="font-mono text-lg">0,136363... = 0,1<span class="repeating">36</span></p>
+                                
+                                <p class="text-gray-700">Gunakan rumus untuk desimal campuran:</p>
+                                <p class="font-mono text-lg">0,1<span class="repeating">36</span> = <span class="fraction"><span class="numerator">1</span><span class="denominator">10</span></span> + <span class="fraction"><span class="numerator">1</span><span class="denominator">10</span></span> × <span class="fraction"><span class="numerator">36</span><span class="denominator">99</span></span></p>
+                                
+                                <p class="text-gray-700">Hitung langkah demi langkah:</p>
+                                <div class="space-y-2">
+                                    <p class="font-mono">= <span class="fraction"><span class="numerator">1</span><span class="denominator">10</span></span> + <span class="fraction"><span class="numerator">36</span><span class="denominator">990</span></span></p>
+                                    <p class="font-mono">= <span class="fraction"><span class="numerator">99</span><span class="denominator">990</span></span> + <span class="fraction"><span class="numerator">36</span><span class="denominator">990</span></span></p>
+                                    <p class="font-mono">= <span class="fraction"><span class="numerator">135</span><span class="denominator">990</span></span></p>
+                                </div>
+                                
+                                <div class="result-highlight p-3 rounded border-2 border-yellow-400">
+                                    <p class="font-semibold">Sederhanakan dengan FPB(135, 990) = 45:</p>
+                                    <p class="font-mono text-lg"><span class="fraction"><span class="numerator">135</span><span class="denominator">990</span></span> = <span class="fraction"><span class="numerator font-bold text-purple-600">3</span><span class="denominator font-bold text-purple-600">22</span></span></p>
+                                </div>
+                                
+                                <p class="text-sm text-gray-600">Jadi c = 3, d = 22</p>
+                            </div>
+                        </div>
+
+                        <!-- Langkah 3 -->
+                        <div class="step-card bg-gradient-to-r from-green-50 to-green-100 p-4 sm:p-6 rounded-xl border-l-4 border-green-500">
+                            <h3 class="text-lg sm:text-xl font-bold text-green-800 mb-3">Langkah 3: Hitung a + b + c + d</h3>
+                            <div class="math-step p-4 rounded-lg mb-3">
+                                <p class="text-gray-700 mb-3">Dari hasil konversi dan penyederhanaan:</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                                    <div class="p-3 bg-blue-50 rounded">
+                                        <p class="font-semibold text-sm sm:text-base">Pecahan pertama (bentuk sederhana):</p>
+                                        <p class="font-mono text-sm sm:text-base"><span class="fraction"><span class="numerator">a</span><span class="denominator">b</span></span> = <span class="fraction"><span class="numerator">41</span><span class="denominator">33</span></span></p>
+                                        <p class="text-xs sm:text-sm text-gray-600">a = 41, b = 33</p>
+                                    </div>
+                                    <div class="p-3 bg-purple-50 rounded">
+                                        <p class="font-semibold text-sm sm:text-base">Pecahan kedua (bentuk sederhana):</p>
+                                        <p class="font-mono text-sm sm:text-base"><span class="fraction"><span class="numerator">c</span><span class="denominator">d</span></span> = <span class="fraction"><span class="numerator">3</span><span class="denominator">22</span></span></p>
+                                        <p class="text-xs sm:text-sm text-gray-600">c = 3, d = 22</p>
+                                    </div>
+                                </div>
+                                <div class="result-highlight p-4 rounded border-2 border-green-400">
+                                    <p class="font-mono text-xl text-center">a + b + c + d = 41 + 33 + 3 + 22 = <span class="font-bold text-red-600">99</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Langkah 4 -->
+                        <div class="step-card bg-gradient-to-r from-orange-50 to-orange-100 p-4 sm:p-6 rounded-xl border-l-4 border-orange-500">
+                            <h3 class="text-lg sm:text-xl font-bold text-orange-800 mb-3">Langkah 4: Verifikasi Penyederhanaan</h3>
+                            <div class="math-step p-4 rounded-lg">
+                                <p class="text-gray-700 mb-3">Mengapa penyederhanaan penting?</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                                    <div class="p-3 bg-red-50 rounded">
+                                        <p class="font-semibold text-red-800">Tanpa Penyederhanaan:</p>
+                                        <p class="font-mono text-xs sm:text-sm"><span class="fraction"><span class="numerator">123</span><span class="denominator">99</span></span> dan <span class="fraction"><span class="numerator">135</span><span class="denominator">990</span></span></p>
+                                        <p class="text-xs sm:text-sm">a + b + c + d = 123 + 99 + 135 + 990 = 1347</p>
+                                    </div>
+                                    <div class="p-3 bg-green-100 rounded border-2 border-green-400">
+                                        <p class="font-semibold text-green-800">Dengan Penyederhanaan:</p>
+                                        <p class="font-mono text-xs sm:text-sm"><span class="fraction"><span class="numerator">41</span><span class="denominator">33</span></span> dan <span class="fraction"><span class="numerator">3</span><span class="denominator">22</span></span></p>
+                                        <p class="text-xs sm:text-sm">a + b + c + d = 41 + 33 + 3 + 22 = 99</p>
+                                    </div>
+                                </div>
+                                <div class="mt-4 p-3 bg-yellow-50 rounded">
+                                    <p class="text-center font-semibold text-yellow-800">Nilai terkecil diperoleh dengan menyederhanakan pecahan!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-latihan" class="tab-content hidden">
+            <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+                <h2 class="text-xl sm:text-2xl font-bold text-indigo-600 mb-4 sm:mb-6">💪 Latihan Interaktif</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">🎯 Konversi & Sederhanakan:</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <label class="block font-medium mb-2">Desimal Pertama (format: 1.242424):</label>
+                                <input type="text" id="desimal1" placeholder="1.242424" class="w-full p-3 border rounded-lg">
+                            </div>
+                            
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <label class="block font-medium mb-2">Desimal Kedua (format: 0.136363):</label>
+                                <input type="text" id="desimal2" placeholder="0.136363" class="w-full p-3 border rounded-lg">
+                            </div>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <div class="p-3 sm:p-4 bg-gray-50 rounded-lg">
+                                    <label class="block font-medium mb-2 text-sm sm:text-base">Panjang pola berulang 1:</label>
+                                    <input type="number" id="pola1" placeholder="2" min="1" max="6" class="w-full p-2 sm:p-3 border rounded-lg text-sm sm:text-base">
+                                </div>
+                                <div class="p-3 sm:p-4 bg-gray-50 rounded-lg">
+                                    <label class="block font-medium mb-2 text-sm sm:text-base">Panjang pola berulang 2:</label>
+                                    <input type="number" id="pola2" placeholder="2" min="1" max="6" class="w-full p-2 sm:p-3 border rounded-lg text-sm sm:text-base">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button onclick="prosesLatihan()" class="w-full mt-4 bg-indigo-500 text-white py-3 rounded-lg font-medium hover:bg-indigo-600 transition-colors">
+                            🔄 Proses & Sederhanakan
+                        </button>
+                    </div>
+                    
+                    <div id="hasil-latihan" class="space-y-4">
+                        <div class="p-4 bg-blue-50 rounded-lg">
+                            <h4 class="font-semibold text-blue-800">Pecahan Pertama:</h4>
+                            <p id="pecahan1" class="font-mono text-lg">-</p>
+                            <p id="sederhana1" class="font-mono text-sm text-gray-600">-</p>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-lg">
+                            <h4 class="font-semibold text-purple-800">Pecahan Kedua:</h4>
+                            <p id="pecahan2" class="font-mono text-lg">-</p>
+                            <p id="sederhana2" class="font-mono text-sm text-gray-600">-</p>
+                        </div>
+                        <div class="p-4 bg-green-50 rounded-lg">
+                            <h4 class="font-semibold text-green-800">Nilai a + b + c + d:</h4>
+                            <p id="total-abcd" class="font-mono text-xl font-bold">-</p>
+                        </div>
+                        <div class="p-4 bg-yellow-50 rounded-lg">
+                            <h4 class="font-semibold text-yellow-800">Langkah FPB:</h4>
+                            <div id="langkah-fpb" class="text-sm space-y-1">Masukkan desimal untuk melihat langkah</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-kuis" class="tab-content hidden">
+            <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+                <h2 class="text-xl sm:text-2xl font-bold text-red-600 mb-4 sm:mb-6">🏆 Kuis Pemahaman</h2>
+                
+                <div id="soal-kuis" class="space-y-6">
+                    <div class="p-4 sm:p-6 bg-gradient-to-r from-red-50 to-pink-50 rounded-xl border-l-4 border-red-500">
+                        <h3 class="text-lg sm:text-xl font-bold mb-3 sm:mb-4">Soal 1 dari 3</h3>
+                        <p class="text-base sm:text-lg mb-3 sm:mb-4">Jika <span class="fraction"><span class="numerator">a</span><span class="denominator">b</span></span> = 0,<span class="repeating">18</span> dalam bentuk sederhana, maka a + b = ...</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
+                            <button onclick="jawabKuis(1, 'A')" class="p-3 sm:p-4 bg-white rounded-lg border-2 border-gray-200 hover:border-red-300 transition-colors text-left text-sm sm:text-base">
+                                <span class="font-bold">A.</span> 13
+                            </button>
+                            <button onclick="jawabKuis(1, 'B')" class="p-3 sm:p-4 bg-white rounded-lg border-2 border-gray-200 hover:border-red-300 transition-colors text-left text-sm sm:text-base">
+                                <span class="font-bold">B.</span> 117
+                            </button>
+                            <button onclick="jawabKuis(1, 'C')" class="p-3 sm:p-4 bg-white rounded-lg border-2 border-gray-200 hover:border-red-300 transition-colors text-left text-sm sm:text-base">
+                                <span class="font-bold">C.</span> 20
+                            </button>
+                            <button onclick="jawabKuis(1, 'D')" class="p-3 sm:p-4 bg-white rounded-lg border-2 border-gray-200 hover:border-red-300 transition-colors text-left text-sm sm:text-base">
+                                <span class="font-bold">D.</span> 11
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="hasil-kuis" class="hidden mt-6 p-6 bg-green-50 rounded-xl border-l-4 border-green-500">
+                    <h3 class="text-xl font-bold text-green-800 mb-4">🎉 Hasil Kuis</h3>
+                    <p id="skor-kuis" class="text-lg"></p>
+                    <button onclick="resetKuis()" class="mt-4 bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 transition-colors">
+                        🔄 Ulangi Kuis
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 mt-8 bg-gradient-to-br from-blue-50 to-indigo-100">
+        <div class="flex justify-center items-center space-x-2 text-gray-600">
+            <span class="text-sm font-medium">2025 Mathnology</span>
+        </div>
+    </footer>
+
+    <script>
+        let kuisData = {
+            soalSekarang: 1,
+            totalSoal: 3,
+            skor: 0,
+            soal: [
+                {
+                    pertanyaan: "Jika a/b = 0,181818... dalam bentuk sederhana, maka a + b = ...",
+                    pilihan: ["A. 13", "B. 117", "C. 20", "D. 11"],
+                    jawaban: "A",
+                    penjelasan: `
+                        <p class="font-mono mb-2">0,181818... = 0,<span class="repeating">18</span></p>
+                        <p class="mb-2"><strong>Langkah 1:</strong> Konversi desimal berulang</p>
+                        <p class="font-mono mb-2">0,<span class="repeating">18</span> = 18/99</p>
+                        <p class="mb-2"><strong>Langkah 2:</strong> Cari FPB(18, 99)</p>
+                        <p class="font-mono mb-2">18 = 2 × 3²</p>
+                        <p class="font-mono mb-2">99 = 3² × 11</p>
+                        <p class="font-mono mb-2">FPB(18, 99) = 9</p>
+                        <p class="mb-2"><strong>Langkah 3:</strong> Sederhanakan</p>
+                        <p class="font-mono mb-2">18/99 = (18÷9)/(99÷9) = 2/11</p>
+                        <p class="mb-2"><strong>Hasil:</strong> a = 2, b = 11</p>
+                        <p class="font-bold text-green-600">a + b = 2 + 11 = 13</p>
+                    `
+                },
+                {
+                    pertanyaan: "Mengapa penyederhanaan pecahan penting dalam soal nilai terkecil a+b+c+d?",
+                    pilihan: ["A. Untuk mempermudah perhitungan", "B. Untuk mendapat nilai terkecil", "C. Untuk menghindari kesalahan", "D. Semua benar"],
+                    jawaban: "B",
+                    penjelasan: `
+                        <p class="mb-2"><strong>Contoh:</strong></p>
+                        <p class="font-mono mb-2">Tanpa penyederhanaan: 18/99 → a + b = 18 + 99 = 117</p>
+                        <p class="font-mono mb-2">Dengan penyederhanaan: 2/11 → a + b = 2 + 11 = 13</p>
+                        <p class="mb-2"><strong>Kesimpulan:</strong></p>
+                        <p class="text-blue-600">Penyederhanaan menghasilkan pembilang dan penyebut terkecil, sehingga jumlah a+b+c+d menjadi minimal.</p>
+                        <p class="mt-2 text-sm text-gray-600">Ini adalah kunci utama dalam soal "nilai terkecil"!</p>
+                    `
+                },
+                {
+                    pertanyaan: "Jika 0,2363636... = a/b dalam bentuk sederhana, nilai a adalah...",
+                    pilihan: ["A. 13", "B. 26", "C. 233", "D. 117"],
+                    jawaban: "A",
+                    penjelasan: `
+                        <p class="font-mono mb-2">0,2363636... = 0,2<span class="repeating">36</span></p>
+                        <p class="mb-2"><strong>Langkah 1:</strong> Pisahkan bagian tidak berulang dan berulang</p>
+                        <p class="font-mono mb-2">= 0,2 + 0,0<span class="repeating">36</span></p>
+                        <p class="mb-2"><strong>Langkah 2:</strong> Konversi masing-masing</p>
+                        <p class="font-mono mb-2">0,2 = 2/10</p>
+                        <p class="font-mono mb-2">0,0<span class="repeating">36</span> = (1/10) × (36/99) = 36/990</p>
+                        <p class="mb-2"><strong>Langkah 3:</strong> Gabungkan</p>
+                        <p class="font-mono mb-2">= 2/10 + 36/990 = 198/990 + 36/990 = 234/990</p>
+                        <p class="mb-2"><strong>Langkah 4:</strong> Sederhanakan dengan FPB(234, 990) = 18</p>
+                        <p class="font-mono mb-2">234/990 = (234÷18)/(990÷18) = 13/55</p>
+                        <p class="font-bold text-green-600">Jadi a = 13</p>
+                    `
+                }
+            ]
+        };
+
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-500', 'text-white');
+                btn.classList.add('text-gray-600', 'hover:bg-gray-100');
+            });
+            
+            // Show selected tab content
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            
+            // Add active class to selected tab
+            document.getElementById(`tab-${tabName}`).classList.add('bg-blue-500', 'text-white');
+            document.getElementById(`tab-${tabName}`).classList.remove('text-gray-600', 'hover:bg-gray-100');
+        }
+
+        function gcd(a, b) {
+            while (b !== 0) {
+                let temp = b;
+                b = a % b;
+                a = temp;
+            }
+            return a;
+        }
+
+        function prosesLatihan() {
+            const desimal1 = document.getElementById('desimal1').value;
+            const desimal2 = document.getElementById('desimal2').value;
+            const pola1 = parseInt(document.getElementById('pola1').value) || 2;
+            const pola2 = parseInt(document.getElementById('pola2').value) || 2;
+            
+            if (!desimal1 || !desimal2) {
+                alert('Masukkan kedua desimal terlebih dahulu!');
+                return;
+            }
+            
+            // Proses desimal pertama
+            const hasil1 = prosesDesimal(desimal1, pola1, 0);
+            const hasil2 = prosesDesimal(desimal2, pola2, 1);
+            
+            // Tampilkan hasil
+            document.getElementById('pecahan1').innerHTML = 
+                `${hasil1.asli.num}/${hasil1.asli.den} = <span class="text-blue-600 font-bold">${hasil1.sederhana.num}/${hasil1.sederhana.den}</span>`;
+            document.getElementById('sederhana1').textContent = 
+                `FPB(${hasil1.asli.num}, ${hasil1.asli.den}) = ${hasil1.fpb}`;
+                
+            document.getElementById('pecahan2').innerHTML = 
+                `${hasil2.asli.num}/${hasil2.asli.den} = <span class="text-purple-600 font-bold">${hasil2.sederhana.num}/${hasil2.sederhana.den}</span>`;
+            document.getElementById('sederhana2').textContent = 
+                `FPB(${hasil2.asli.num}, ${hasil2.asli.den}) = ${hasil2.fpb}`;
+            
+            const total = hasil1.sederhana.num + hasil1.sederhana.den + hasil2.sederhana.num + hasil2.sederhana.den;
+            document.getElementById('total-abcd').textContent = 
+                `${hasil1.sederhana.num} + ${hasil1.sederhana.den} + ${hasil2.sederhana.num} + ${hasil2.sederhana.den} = ${total}`;
+            
+            // Tampilkan langkah FPB
+            const langkahFPB = [
+                `Pecahan 1: ${hasil1.asli.num}/${hasil1.asli.den}`,
+                `FPB(${hasil1.asli.num}, ${hasil1.asli.den}) = ${hasil1.fpb}`,
+                `Sederhana: ${hasil1.sederhana.num}/${hasil1.sederhana.den}`,
+                ``,
+                `Pecahan 2: ${hasil2.asli.num}/${hasil2.asli.den}`,
+                `FPB(${hasil2.asli.num}, ${hasil2.asli.den}) = ${hasil2.fpb}`,
+                `Sederhana: ${hasil2.sederhana.num}/${hasil2.sederhana.den}`
+            ];
+            
+            document.getElementById('langkah-fpb').innerHTML = 
+                langkahFPB.map(step => `<p class="font-mono">${step}</p>`).join('');
+            
+            // Animasi highlight
+            document.getElementById('hasil-latihan').classList.add('pulse-animation');
+            setTimeout(() => {
+                document.getElementById('hasil-latihan').classList.remove('pulse-animation');
+            }, 2000);
+        }
+
+        function prosesDesimal(desimalStr, panjangPola, posisiMulai) {
+            const parts = desimalStr.split('.');
+            const bagianBulat = parseInt(parts[0]) || 0;
+            const bagianDesimal = parts[1];
+            
+            let pembilang, penyebut;
+            
+            if (bagianBulat > 0 && posisiMulai === 0) {
+                // Kasus seperti 1.242424...
+                const polaBerulang = parseInt(bagianDesimal.substring(0, panjangPola));
+                const penyebutDasar = Math.pow(10, panjangPola) - 1;
+                
+                pembilang = bagianBulat * penyebutDasar + polaBerulang;
+                penyebut = penyebutDasar;
+            } else {
+                // Kasus seperti 0.136363...
+                const bagianTidakBerulang = bagianDesimal.substring(0, posisiMulai);
+                const angkaTidakBerulang = parseInt(bagianTidakBerulang) || 0;
+                const polaBerulang = parseInt(bagianDesimal.substring(posisiMulai, posisiMulai + panjangPola));
+                
+                const faktorTidakBerulang = Math.pow(10, posisiMulai || 1);
+                const faktorBerulang = Math.pow(10, panjangPola) - 1;
+                
+                const penyebutGabungan = faktorTidakBerulang * faktorBerulang;
+                pembilang = bagianBulat * penyebutGabungan + angkaTidakBerulang * faktorBerulang + polaBerulang;
+                penyebut = penyebutGabungan;
+            }
+            
+            // Sederhanakan
+            const fpb = gcd(pembilang, penyebut);
+            const pembilangSederhana = pembilang / fpb;
+            const penyebutSederhana = penyebut / fpb;
+            
+            return {
+                asli: { num: pembilang, den: penyebut },
+                sederhana: { num: pembilangSederhana, den: penyebutSederhana },
+                fpb: fpb
+            };
+        }
+
+        function jawabKuis(soalNo, pilihan) {
+            const soal = kuisData.soal[soalNo - 1];
+            const benar = pilihan === soal.jawaban;
+            
+            if (benar) {
+                kuisData.skor++;
+            }
+            
+            // Tampilkan feedback
+            const buttons = document.querySelectorAll('#soal-kuis button');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.textContent.includes(pilihan)) {
+                    btn.classList.add(benar ? 'bg-green-200' : 'bg-red-200');
+                } else if (btn.textContent.includes(soal.jawaban)) {
+                    btn.classList.add('bg-green-200');
+                }
+            });
+            
+            // Tampilkan pembahasan dan tombol selanjutnya
+            const isLastQuestion = kuisData.soalSekarang >= kuisData.totalSoal;
+            const pembahasanHTML = `
+                <div class="mt-4 p-4 ${benar ? 'bg-green-50 border-green-300' : 'bg-red-50 border-red-300'} border-2 rounded-lg">
+                    <h4 class="font-bold ${benar ? 'text-green-800' : 'text-red-800'} mb-2">
+                        ${benar ? '✅ Jawaban Benar!' : '❌ Jawaban Salah'}
+                    </h4>
+                    <div class="text-sm text-gray-700">
+                        <p class="font-semibold mb-2">Pembahasan:</p>
+                        <div class="space-y-2">${soal.penjelasan}</div>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <button onclick="${isLastQuestion ? 'tampilkanHasilKuis()' : 'lanjutSoal()'}" 
+                                class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+                            ${isLastQuestion ? '🏆 Lihat Hasil' : '➡️ Soal Selanjutnya'}
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.querySelector('#soal-kuis > div').insertAdjacentHTML('beforeend', pembahasanHTML);
+        }
+
+        function lanjutSoal() {
+            kuisData.soalSekarang++;
+            tampilkanSoal();
+        }
+
+        function tampilkanSoal() {
+            const soal = kuisData.soal[kuisData.soalSekarang - 1];
+            const soalHTML = `
+                <div class="p-6 bg-gradient-to-r from-red-50 to-pink-50 rounded-xl border-l-4 border-red-500">
+                    <h3 class="text-xl font-bold mb-4">Soal ${kuisData.soalSekarang} dari ${kuisData.totalSoal}</h3>
+                    <p class="text-lg mb-4">${soal.pertanyaan}</p>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        ${soal.pilihan.map((pilihan, index) => {
+                            const huruf = String.fromCharCode(65 + index);
+                            return `<button onclick="jawabKuis(${kuisData.soalSekarang}, '${huruf}')" class="p-4 bg-white rounded-lg border-2 border-gray-200 hover:border-red-300 transition-colors text-left">
+                                ${pilihan}
+                            </button>`;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+            document.getElementById('soal-kuis').innerHTML = soalHTML;
+        }
+
+        function tampilkanHasilKuis() {
+            document.getElementById('soal-kuis').classList.add('hidden');
+            document.getElementById('hasil-kuis').classList.remove('hidden');
+            
+            const persentase = Math.round((kuisData.skor / kuisData.totalSoal) * 100);
+            let pesan = '';
+            
+            if (persentase >= 80) {
+                pesan = 'Excellent! Anda sudah menguasai konversi dan penyederhanaan! 🌟';
+            } else if (persentase >= 60) {
+                pesan = 'Good job! Terus berlatih untuk hasil yang lebih baik! 👍';
+            } else {
+                pesan = 'Perlu lebih banyak latihan. Fokus pada penyederhanaan pecahan! 📚';
+            }
+            
+            document.getElementById('skor-kuis').innerHTML = `
+                <strong>Skor Anda: ${kuisData.skor}/${kuisData.totalSoal} (${persentase}%)</strong><br>
+                ${pesan}
+            `;
+        }
+
+        function resetKuis() {
+            kuisData.soalSekarang = 1;
+            kuisData.skor = 0;
+            document.getElementById('soal-kuis').classList.remove('hidden');
+            document.getElementById('hasil-kuis').classList.add('hidden');
+            tampilkanSoal();
+        }
+
+        // Initialize
+        tampilkanSoal();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9749a9f564b5c90f',t:'MTc1NjEwOTk2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
